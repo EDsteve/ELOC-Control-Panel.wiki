@@ -50,5 +50,6 @@ phone had no connection in between.
 - **A capture is missing entirely.** A response that came back from the device with no content is
   never queued (it could never be uploaded). Reconnect and read the status again.
 
-> Applies to app 5.45 and later. Before 5.45 a failed upload was retried only for as long as the app
-> process happened to stay alive, so an upload could sit on the phone until the app was next opened.
+> Applies to app **5.46** and later. Before that, an upload was retried only for as long as the app
+> process happened to stay alive — and in 5.45 a status saved without a matching config response was
+> not scheduled at all — so an upload could sit on the phone until the app was next opened.
