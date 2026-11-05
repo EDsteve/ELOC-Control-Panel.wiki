@@ -8,6 +8,16 @@ When you connect to an ELOC and start recording, the app saves the device's stat
 a map position when there is a GPS fix) as files in its own private queue on the phone. It then
 tries to upload them to Firebase straight away.
 
+After you start or stop a mode, the page keeps showing **Setting mode…** or **Stopping…** until the
+app has read the device's configuration, normally a few seconds. **Wait for it before leaving the
+page:** leaving disconnects from the device, and the upload would then have no configuration. If the
+device does not answer, the app asks up to twice more and then carries on. On a device that keeps not
+answering, that can take up to about a minute.
+
+Connecting to a device that is already recording or detecting saves the **status only**, on purpose,
+and connecting to a stopped device saves nothing. So blank config columns on the web dashboard are
+normal for those rows.
+
 You will see a **Status Upload** notification while that is happening:
 
 | Notification says | Meaning |
@@ -50,6 +60,9 @@ phone had no connection in between.
 - **A capture is missing entirely.** A response that came back from the device with no content is
   never queued (it could never be uploaded). Reconnect and read the status again.
 
-> Applies to app **5.46** and later. Before that, an upload was retried only for as long as the app
+> Waiting for the configuration and asking again apply to app **5.47** and later. Before that, the
+> page returned as soon as the status arrived, and a configuration the device failed to send was lost.
+>
+> The rest applies to app **5.46** and later. Before that, an upload was retried only for as long as the app
 > process happened to stay alive — and in 5.45 a status saved without a matching config response was
 > not scheduled at all — so an upload could sit on the phone until the app was next opened.
