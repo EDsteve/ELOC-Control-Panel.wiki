@@ -1,6 +1,11 @@
 Welcome to the ELOC-Control-Panel wiki!
 
 
+# Status uploads
+
+How a status reaches the dashboard, what the upload notification means, and what happens
+when the phone has no connection: [[Status-Uploads]]
+
 # Lockout Feature (Version protocol with Firebase)
 
 App and Firestore have a protocol version which must be the same number.
